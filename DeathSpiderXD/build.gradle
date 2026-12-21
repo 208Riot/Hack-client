@@ -10,7 +10,10 @@ dependencies {
     modImplementation 'net.fabricmc.fabric-api:fabric-api:0.141.4+1.21.11'
 }
 
-java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
 tasks.withType(JavaCompile).configureEach { options.release = 21 }
 tasks.named('remapJar') {
     archiveFileName = 'DeathSpiderXD-Client.jar'
