@@ -4,7 +4,7 @@ Minecraft 1.21.11, Fabric, Java 21. Source compatibility is configured for Java 
 ## Build the JAR
 - GitHub: upload this folder's contents (including .github) to a new repository,
   open Actions > build > Run workflow, then download the DeathSpiderXD-jar artifact.
-- PC: install JDK 21 and Gradle 9.x, then run `gradle build`.
+- PC: install JDK 21 and Gradle 9.8 or newer, then run `gradle build`.
   The installable remapped JAR is `build/libs/DeathSpiderXD-Client.jar`.
   Put it in `mods/` together with Fabric API.
 
