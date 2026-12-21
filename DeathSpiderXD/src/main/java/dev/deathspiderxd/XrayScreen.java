@@ -78,7 +78,7 @@ public class XrayScreen extends Screen {
     private void filter() {
         filtered.clear();
         for (Identifier id : blockIds) {
-            Block block = BuiltInRegistries.BLOCK.get(id);
+            Block block = BuiltInRegistries.BLOCK.get(id).orElseThrow().value();
             if (query.isEmpty() || id.toString().toLowerCase(Locale.ROOT).contains(query)
                     || block.getName().getString().toLowerCase(Locale.ROOT).contains(query))
                 filtered.add(id);
@@ -120,7 +120,7 @@ public class XrayScreen extends Screen {
             boolean hover = mouseX >= x && mouseX < x + 154 && mouseY >= y && mouseY < y + ROW_HEIGHT - 1;
             graphics.fill(x, y, x + 154, y + ROW_HEIGHT - 1, hover ? 0xFF12303A : 0xFF101319);
             if (selected) graphics.fill(x, y, x + 2, y + ROW_HEIGHT - 1, Client.CYAN);
-            Block block = BuiltInRegistries.BLOCK.get(id);
+            Block block = BuiltInRegistries.BLOCK.get(id).orElseThrow().value();
             String label = (selected ? "[x] " : "[ ] ") + block.getName().getString() + "  " + key;
             graphics.drawString(font, font.plainSubstrByWidth(label, 148), x + 4, y + 4,
                     selected ? Client.CYAN : 0xFFCCCCCC);

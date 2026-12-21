@@ -59,7 +59,7 @@ public class BlockEspScreen extends Screen {
     private void filter() {
         filtered.clear();
         for (Identifier id : ids) {
-            String blockName = BuiltInRegistries.BLOCK.get(id).getName().getString().toLowerCase(Locale.ROOT);
+            String blockName = BuiltInRegistries.BLOCK.get(id).orElseThrow().value().getName().getString().toLowerCase(Locale.ROOT);
             if (query.isEmpty() || id.toString().toLowerCase(Locale.ROOT).contains(query)
                     || blockName.contains(query)) filtered.add(id);
         }
