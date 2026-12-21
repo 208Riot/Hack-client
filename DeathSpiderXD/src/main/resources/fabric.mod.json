@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1, "id": "deathspiderxd", "version": "2.0.0",
+  "name": "DeathSpiderXD Client",
+  "description": "Cyan utility client. Cheat modules work only in unpublished single-player worlds.",
+  "icon": "assets/deathspiderxd/icon.png", "environment": "client",
+  "entrypoints": { "client": ["dev.deathspiderxd.Client"] },
+  "mixins": ["deathspiderxd.mixins.json"],
+  "suggests": { "sodium": "0.8.x" },
+  "depends": { "minecraft": "1.21.11", "java": ">=21", "fabricloader": ">=0.19.3", "fabric-api": "*" }
+}
